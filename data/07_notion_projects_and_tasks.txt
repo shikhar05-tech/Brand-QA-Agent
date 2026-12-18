@@ -1,0 +1,19 @@
+Title: Notion for Project Management
+Category: Project Management Software
+Brands: Notion, Asana, ClickUp, Jira
+
+Notion combines documentation, databases, and project tracking in a single workspace.
+
+Its project management approach uses databases to organize projects and tasks. Teams can create separate but related project and task databases and connect them.
+
+Notion also provides templates for different project management needs.
+
+A basic to-do list is suitable for simple personal task tracking.
+
+A Projects and Tasks setup supports team project management by connecting tasks with their parent projects.
+
+A Projects, Tasks, and Sprints setup provides additional structure for engineering teams that manage work in time-boxed sprints.
+
+Compared with dedicated project management platforms such as Asana, ClickUp, and Jira, Notion places greater emphasis on connecting written knowledge and documentation with project information.
+
+Source URL: https://www.notion.com/en/help/guides/getting-started-with-projects-and-tasks
