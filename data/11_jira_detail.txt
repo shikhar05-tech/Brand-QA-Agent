@@ -1,0 +1,332 @@
+Jira is a proprietary issue-tracking and project management software developed by the Australian company Atlassian.
+Initially released in 2002, it was designed primarily as a bug-tracking tool for software developers.
+Over the years, it has evolved into a comprehensive work management platform used by teams across various industries.
+The name "Jira" is a truncation of "Gojira," the Japanese name for Godzilla.
+This name originated as a playful reference to Bugzilla, a popular bug-tracking software used at the time.
+Today, Jira is a cornerstone of the Agile software development lifecycle.
+It supports frameworks such as Scrum, Kanban, and hybrid methodologies.
+The platform is available in several deployment options, primarily Jira Cloud and Jira Data Center.
+Atlassian discontinued support for its self-hosted Jira Server product in February 2024.
+Jira Cloud is hosted on Atlassian's servers and receives continuous updates and new features.
+Jira Data Center is designed for large enterprises that require self-hosted infrastructure and high availability.
+The Jira product family includes Jira Software, Jira Service Management, Jira Work Management, and Jira Product Discovery.
+Jira Software is tailored for Agile software development teams.
+Jira Service Management is built for IT service management (ITSM), customer support, and DevOps teams.
+Jira Work Management caters to business teams like marketing, HR, finance, and operations.
+Jira Product Discovery helps product managers capture, prioritize, and share product ideas and roadmaps.
+At the core of Jira is the concept of an "Issue."
+An issue represents a single unit of work, such as a task, a bug, a story, or an epic.
+Issues are organized into "Projects," which serve as containers for related work.
+Each project has a unique key, like "PROJ," and issues within it are numbered sequentially (e.g., PROJ-1, PROJ-2).
+Common default issue types include Story, Task, Bug, Sub-task, and Epic.
+An Epic represents a large body of work that can be broken down into smaller stories or tasks.
+A Story (or User Story) describes a software feature from the perspective of the end user.
+A Task is a general unit of work that needs to be completed by a team member.
+A Bug represents a problem or defect in the product that needs to be fixed.
+A Sub-task is a smaller, granular piece of work that belongs to a parent issue.
+Jira allows administrators to create custom issue types to fit unique organizational needs.
+Every issue moves through a defined "Workflow."
+A workflow is a set of statuses and transitions that an issue goes through during its lifecycle.
+A simple default workflow might include statuses like "To Do," "In Progress," and "Done."
+Transitions are the actions that move an issue from one status to another.
+Workflows can be heavily customized with conditions, validators, and post-functions.
+Conditions control who can execute a specific transition under certain circumstances.
+Validators check that required information is entered before a transition is allowed to complete.
+Post-functions perform automated actions after a transition finishes, such as assigning the issue or sending an email.
+Workflow schemes allow organizations to map different workflows to different issue types within the same project.
+Jira uses "Boards" to visually represent the work in a project.
+Scrum boards are designed for teams working in fixed-length iterations called Sprints.
+In a Scrum project, work is prioritized in a "Backlog" before being pulled into a Sprint.
+A Sprint typically lasts between one and four weeks.
+Scrum boards feature an "Active Sprints" view where teams track daily progress.
+At the end of a sprint, incomplete issues can be moved back to the backlog or into the next sprint.
+Kanban boards focus on continuous delivery and visualizing workflow stages.
+Kanban teams use Work in Progress (WIP) limits to prevent bottlenecks in specific columns.
+Unlike Scrum, Kanban does not use fixed-length sprints or a separate sprint backlog by default.
+Swimlanes can be added to boards to group issues horizontally by assignee, epic, or priority.
+Quick Filters allow team members to dynamically narrow down the issues displayed on a board.
+Card colors and layouts can be customized to highlight important metadata at a glance.
+Issues contain numerous fields that store vital metadata.
+Standard fields include Summary, Description, Assignee, Reporter, Priority, and Due Date.
+The Summary field provides a brief, one-line title for the issue.
+The Description field supports rich text formatting, images, tables, and code blocks.
+The Assignee is the person currently responsible for working on the issue.
+The Reporter is the person who originally created the issue.
+Priority levels help teams decide which issues to tackle first (e.g., Highest, High, Medium, Low, Lowest).
+Labels are free-form tags that allow users to categorize issues flexibly across projects.
+Components are used to group issues into sub-sections of a project, such as "Frontend," "Backend," or "Database."
+Fix Versions and Affects Versions track which software releases contain a feature or a bug.
+Time Tracking fields allow users to record Original Estimates, Remaining Estimates, and Time Spent.
+Story Points are used in Agile teams to estimate the relative effort and complexity of an issue.
+Custom fields can be created by administrators to capture specialized data like text, numbers, dates, or dropdown selections.
+Field Configurations control whether specific fields are required, optional, or hidden.
+Screens determine which fields are displayed when creating, editing, or viewing an issue.
+Screen Schemes associate specific screens with different issue operations.
+Issue Type Screen Schemes link Screen Schemes to specific issue types within a project.
+Communication within Jira happens primarily through the "Comments" section on an issue.
+Users can tag colleagues using the "@" symbol to send them direct notifications.
+File attachments such as screenshots, logs, and documents can be dragged and dropped directly onto issues.
+"Watchers" are users who subscribe to an issue to receive notifications whenever it is updated.
+Issues can be linked to one another to express relationships and dependencies.
+Common link types include "blocks," "is blocked by," "clones," "duplicates," and "relates to."
+The "Clone" feature allows users to duplicate an issue and its details quickly.
+Issues can be moved between projects if they were created in the wrong location.
+Bulk operations allow users to edit, move, transition, or delete hundreds of issues simultaneously.
+The Activity stream tracks a complete, auditable history of every change made to an issue.
+This history log records who changed a field, what the old value was, what the new value is, and the exact timestamp.
+Finding information in Jira is powered by basic search and advanced search.
+Basic search provides a user-friendly interface with dropdown filters for project, type, status, and assignee.
+Advanced search uses Jira Query Language, commonly known as JQL.
+JQL is a structured query language similar to SQL that allows for highly precise issue filtering.
+A basic JQL query consists of a field, an operator, and a value (e.g., status = "In Progress").
+Users can combine multiple JQL clauses using logical operators like AND, OR, and NOT.
+JQL supports dynamic functions such as currentUser(), startOfWeek(), and endOfMonth().
+Relative date queries allow users to find issues updated within the last seven days (updated >= -7d).
+The ORDER BY clause sorts JQL results by fields like priority, created date, or due date.
+The WAS and CHANGED operators allow users to query historical changes in issue statuses or assignees.
+JQL autocomplete assists users by suggesting valid fields, operators, and values as they type.
+A completed search query can be saved as a "Filter."
+Saved filters can be shared with specific users, project roles, groups, or the entire organization.
+Users can set up "Filter Subscriptions" to receive regular email digests of issues matching a filter.
+Filters serve as the foundational data source for Jira boards, dashboards, and roadmaps.
+Jira "Dashboards" provide centralized reporting and visibility into project health.
+Users can create personal dashboards or share dashboards with their teams and executives.
+Dashboards are populated with modular visual components called "Gadgets."
+The "Assigned to Me" gadget gives individuals a quick list of their active tasks.
+The "Filter Results" gadget displays a customizable table of issues from any saved filter.
+The "Pie Chart" gadget visualizes issue distribution by status, priority, assignee, or component.
+The "Created vs. Resolved Chart" tracks the rate at which issues are opened compared to how fast they are closed.
+The "Two Dimensional Filter Statistics" gadget shows a matrix comparing two fields, such as Assignee vs. Status.
+The "Activity Stream" gadget displays a live feed of recent project updates and comments.
+Dashboards can be configured with different column layouts to optimize screen real estate.
+In addition to dashboards, Jira Software provides built-in Agile "Reports."
+The Burndown Chart shows the actual and estimated amount of work remaining in a sprint.
+It helps Scrum teams predict whether they will complete all sprint work on time.
+The Burnup Chart tracks total work completed alongside the total scope of work in a sprint.
+It clearly highlights "scope creep" if new issues are added after a sprint begins.
+The Sprint Report summarizes all issues completed, incomplete, and added during a sprint.
+The Velocity Chart tracks the amount of work (usually in story points) completed across multiple past sprints.
+Velocity helps teams forecast how much work they can realistically commit to in future sprints.
+The Cumulative Flow Diagram (CFD) shows the status of issues over time for Kanban teams.
+Wide bands in a CFD indicate bottlenecks where issues are piling up in a particular status.
+The Control Chart displays the cycle time and lead time of issues over a chosen period.
+It calculates the average and rolling average to help teams evaluate process predictability.
+The Epic Report shows progress toward completing a specific epic over time.
+The Release Burndown chart predicts how many sprints it will take to finish a software version.
+The Time Tracking Report compares original estimates against actual logged work.
+The Resolution Time Report shows the average length of time it takes to resolve issues.
+Planning at scale in Jira is handled through "Timeline" and "Advanced Roadmaps" (now Jira Plans).
+The standard Timeline view allows teams to map out epics and tasks along a calendar.
+Dependencies between epics can be visualized with connecting lines directly on the timeline.
+Jira Plans allows organizations to build roadmaps that span multiple projects and teams.
+It supports custom hierarchy levels above Epics, such as "Initiatives" or "Themes."
+Capacity planning features in Jira Plans help managers ensure teams are not over-allocated.
+"What-if" scenarios allow planners to model changes to timelines or resources before committing.
+Jira Automation is a powerful, no-code rules engine built directly into the platform.
+Automation rules follow a simple "When (Trigger), If (Condition), Then (Action)" logic.
+Triggers initiate a rule based on events like "Issue Created," "Field Value Changed," or a scheduled time.
+Conditions restrict when a rule runs, such as checking if the issue type is a Bug or priority is High.
+Actions execute tasks like transitioning an issue, editing fields, sending a Slack message, or creating sub-tasks.
+Branch rules allow automation to perform actions on related issues, such as all sub-tasks of a parent story.
+Smart Values allow automation rules to dynamically pull data from issues (e.g., {{issue.summary}}).
+Smart Values can perform text formatting, math calculations, and date manipulations within automation.
+Common automation use cases include automatically closing a parent story when all its sub-tasks are done.
+Another popular use case is automatically assigning new bugs to the on-call engineer.
+Automation can also send reminder notifications when an issue approaches its due date.
+Rules can be scoped to a single project, multiple projects, or globally across the entire Jira instance.
+An audit log records every time an automation rule executes, making it easy to troubleshoot failures.
+Jira Cloud enforces monthly limits on global and multi-project automation executions depending on the pricing tier.
+Webhooks allow Jira to send real-time HTTP POST requests to external applications when events occur.
+Security and access control in Jira are managed through "Users," "Groups," and "Roles."
+Groups are global collections of users managed by site or organization administrators.
+Project Roles are project-specific designations like "Administrators," "Developers," or "Viewers."
+Permission Schemes define which groups, roles, or individuals can perform specific actions in a project.
+Permissions include Browse Projects, Create Issues, Edit Issues, Delete Issues, and Transition Issues.
+Issue Security Schemes allow teams to restrict visibility of individual issues within the same project.
+This is particularly useful for sensitive HR tasks, legal matters, or security vulnerabilities.
+Notification Schemes determine who gets emailed when specific issue events take place.
+Events include Issue Created, Issue Updated, Issue Commented, and Issue Resolved.
+Jira supports Single Sign-On (SSO) via SAML 2.0 and SCIM user provisioning through Atlassian Guard.
+Audit logs track administrative changes across the entire instance for compliance and security reviews.
+Data residency controls in Jira Cloud allow enterprises to specify the geographic region where their data is stored.
+Regions available for data residency include the US, EU, Australia, Germany, Singapore, and others.
+Two-factor authentication (2FA) and IP allowlisting provide additional layers of account protection.
+Jira Cloud complies with major security standards including SOC 2, ISO 27001, and GDPR.
+Jira's true strength lies in its deep integration with the broader Atlassian ecosystem.
+Jira integrates seamlessly with Confluence, Atlassian's team workspace and documentation tool.
+Users can link Jira issues to Confluence pages or create Jira issues directly from highlighted text in Confluence.
+Confluence pages can dynamically embed Jira issue tables, single issue links, and live roadmaps.
+Jira integrates tightly with Bitbucket, Atlassian's Git repository management and CI/CD tool.
+By including an issue key in a Git commit message or branch name, developers automatically link code to Jira.
+Developers can create branches, view pull requests, and monitor build statuses directly inside the Jira issue panel.
+Workflow automation can automatically transition an issue to "In Review" when a pull request is opened.
+When a pull request is merged, Jira can automatically move the issue to "Done."
+Jira also integrates smoothly with third-party source control tools like GitHub and GitLab.
+CI/CD integrations with Jenkins, CircleCI, and Azure DevOps provide deployment visibility inside Jira.
+The "Deployments" view in Jira Software tracks which issues have been deployed to staging or production.
+The "Feature Flags" integration connects Jira issues with tools like LaunchDarkly and Split.
+Chat integrations with Slack and Microsoft Teams allow users to receive alerts and create issues from chat threads.
+Email integrations allow incoming emails to automatically generate new Jira issues or add comments.
+CRM integrations like Salesforce connect customer support tickets directly to engineering bugs in Jira.
+Design integrations with Figma and Miro let designers embed live mockups and whiteboards inside issues.
+For needs not covered out of the box, Jira offers the "Atlassian Marketplace."
+The Atlassian Marketplace hosts thousands of third-party apps, plugins, and integrations.
+Popular Marketplace categories include Time Tracking, Test Management, Diagramming, and Reporting.
+ScriptRunner is one of the most famous apps, allowing deep customization via Groovy scripting.
+Tempo Timesheets extends Jira's native time-tracking capabilities for billing and resource management.
+Xray and Zephyr are widely used apps for managing QA test cases, test plans, and test executions.
+EazyBI provides advanced business intelligence and custom multidimensional reporting for Jira data.
+Structure by Tempo lets users build complex, flexible issue hierarchies beyond standard epics and stories.
+BigPicture and Portfolio tools add advanced Gantt chart and program management capabilities.
+Draw.io and Gliffy allow teams to create flowcharts and architecture diagrams inside Jira issues.
+Apps in Jira Cloud are built using Atlassian Connect or Atlassian Forge.
+Forge is Atlassian's serverless app development platform designed to improve security and performance.
+Jira provides comprehensive REST APIs for programmatic interaction and custom integrations.
+Developers can use the REST API to create issues, search with JQL, update workflows, and manage users.
+API requests are authenticated using API tokens (for Cloud), OAuth 2.0, or Personal Access Tokens (for Data Center).
+The API supports standard JSON payloads and pagination for handling large datasets.
+Atlassian also offers GraphQL APIs for newer platform capabilities.
+Jira is available across mobile devices via dedicated iOS and Android apps.
+The mobile apps allow users to view boards, comment on issues, update statuses, and receive push notifications.
+Users can create issues on the go by attaching photos taken directly from their smartphone camera.
+Dark mode is supported on both Jira web and mobile interfaces.
+Keyboard shortcuts significantly speed up navigation for power users in Jira.
+Pressing "c" opens the Create Issue dialog from almost anywhere in the application.
+Pressing "a" assigns the currently selected issue to a team member.
+Pressing "i" assigns the currently selected issue to yourself.
+Pressing "m" opens the comment box on an issue.
+Pressing "/" focuses the quick search bar at the top of the screen.
+Pressing "g" then "b" jumps to the active board of your current project.
+Pressing "g" then "i" jumps to the issue navigator for advanced searching.
+Pressing "?" brings up the full list of available keyboard shortcuts.
+Jira Cloud projects come in two main architectural types: Team-managed and Company-managed.
+Team-managed projects (formerly Next-gen) are isolated and designed for autonomous teams.
+They allow project admins to independently customize issue types, workflows, and fields without affecting other projects.
+However, team-managed projects cannot share schemes or configurations across multiple projects.
+Company-managed projects (formerly Classic) are administered centrally by Jira administrators.
+They rely on reusable schemes, making them ideal for standardizing processes across large organizations.
+Company-managed projects offer access to deeper customization features, such as complex workflow validators and parallel sprints.
+Choosing between team-managed and company-managed depends on the organization's need for autonomy versus standardization.
+Jira pricing follows a tiered per-user subscription model.
+The Free plan supports up to 10 users with basic features and limited storage.
+The Standard plan introduces user roles, permissions, audit logs, and increased storage limits.
+The Premium plan adds Jira Plans (Advanced Roadmaps), sandbox environments, release tracks, and unlimited storage.
+The Enterprise plan is designed for large organizations requiring multiple instances, centralized security, and 24/7 support.
+Sandbox environments in Premium and Enterprise allow admins to safely test configuration changes before deploying to production.
+Release tracks let admins control when major UI or feature updates are rolled out to their users.
+Atlassian Intelligence brings generative AI capabilities directly into Jira Cloud.
+It can summarize long issue descriptions and sprawling comment threads with a single click.
+It helps users draft clearer user stories, acceptance criteria, and bug reports.
+It allows users to write natural language queries that are automatically translated into complex JQL.
+AI-powered virtual agents in Jira Service Management automate routine Tier-1 IT support requests.
+Atlassian Rovo builds on this by connecting knowledge across Jira and third-party SaaS apps using AI search and agents.
+Jira Service Management includes specialized ITIL-aligned capabilities.
+It offers customer-facing "Portals" where internal employees or external clients can submit support tickets.
+Service Level Agreements (SLAs) track response and resolution times with automated escalation alerts.
+Queues organize incoming service requests for support agents based on priority, type, or SLA status.
+Assets (formerly Insight) is a built-in CMDB for tracking hardware, software, licenses, and dependencies.
+Incident Management features help teams swarm on major outages with on-call schedules and post-incident reviews.
+Problem Management links recurring incidents to root-cause investigations.
+Change Management integrates with CI/CD pipelines to assess risk and automate approvals for deployments.
+Knowledge Base integration connects Jira Service Management portals with Confluence articles for ticket deflection.
+When a user types a problem in the portal, relevant Confluence how-to guides appear automatically.
+Jira Work Management includes specialized views tailored for non-technical teams.
+The "List" view provides a spreadsheet-like interface for rapid inline editing of tasks.
+The "Calendar" view plots issues based on their start and due dates.
+The "Forms" feature lets teams create drag-and-drop intake forms that turn submissions into Jira issues.
+The "Summary" view offers an instant executive overview of project status, priority breakdowns, and recent activity.
+Over the past decade, Jira has shifted toward unifying these experiences under a consistent "Jira" brand.
+Despite its immense power, Jira is often criticized for becoming bloated or overly complex if poorly administered.
+"Jira sprawl" occurs when organizations create hundreds of redundant custom fields, workflows, and issue types.
+Too many required fields can frustrate developers and lead to poor data quality.
+Overly rigid workflows can slow down teams and contradict Agile principles of flexibility.
+Following Jira administration best practices helps prevent these common pitfalls.
+Administrators should always prefer reusing existing schemes and fields before creating new ones.
+Regularly auditing and archiving inactive projects keeps the Jira instance fast and clean.
+Conducting periodic reviews of unused custom fields improves search performance and reduces UI clutter.
+Documenting governance policies clarifies who is allowed to request new projects or configuration changes.
+Naming conventions for projects, workflows, and filters ensure consistency across the entire site.
+Training end-users on Agile concepts and Jira basics boosts adoption and data accuracy.
+A well-configured Jira instance serves as a single source of truth for organizational execution.
+Poorly written issue descriptions lead to endless back-and-forth comments and misunderstandings.
+Teams should establish a "Definition of Ready" before pulling issues into a sprint.
+They should also establish a "Definition of Done" before moving issues to the final status.
+Keeping issues small and granular improves predictability and keeps boards moving smoothly.
+Using Jira effectively requires balancing process discipline with team autonomy.
+Jira fosters transparency by making everyone's work and blockers visible across the company.
+Executives gain high-level portfolio visibility without constantly interrupting engineers for status updates.
+Developers gain clarity on priorities and acceptance criteria without digging through scattered emails.
+Product managers gain structured feedback loops to align engineering output with business strategy.
+QA engineers gain traceable links from user stories directly to bugs and test results.
+Support teams gain direct escalation paths to engineering when customer issues require code fixes.
+Jira supports exporting issue data to CSV, Excel, XML, and RSS formats for external analysis.
+It also supports importing data via CSV, JSON, and dedicated importers for Trello, Asana, and GitHub.
+The CSV importer allows teams to map spreadsheet columns directly to Jira fields during migration.
+Project archiving hides completed projects from active views while preserving their historical data for compliance.
+Issue archiving (available in Data Center) improves database performance on instances with millions of issues.
+Database indexing ensures that JQL searches and dashboard gadgets return results rapidly.
+In Jira Data Center, clustered nodes share the workload to prevent downtime during peak traffic.
+Load balancers distribute incoming user requests evenly across active Data Center nodes.
+Shared home directories store attachments, avatars, and plugins across the Data Center cluster.
+Zero-downtime upgrades allow Data Center administrators to update Jira versions without taking the site offline.
+Rate limiting protects Data Center instances from being overwhelmed by poorly written API scripts.
+Jira supports dozens of interface languages, including English, Spanish, French, German, Japanese, and Chinese.
+Accessibility features include screen reader compatibility, high-contrast modes, and full keyboard navigation.
+The Atlassian Community is a massive global forum where Jira users ask questions, share tips, and troubleshoot.
+Atlassian University offers official courses, learning paths, and hands-on labs for mastering Jira.
+Professionals can earn recognized certifications such as the Jira Administrator (ACP-120) or Agile Project Manager (ACP-620).
+Atlassian Solution Partners provide consulting, migration, and custom implementation services worldwide.
+User Groups (Atlassian Community Events) host local meetups and workshops in major cities around the globe.
+TEAM is Atlassian's flagship annual conference where major Jira product announcements are unveiled.
+Jira's Public Issue Tracker (jira.atlassian.com) uses Jira itself to track feature requests and bugs for Jira.
+Users can vote on feature requests and watch issues to see when Atlassian plans to implement them.
+Over the last twenty years, Jira has navigated major technological shifts from on-premise servers to cloud-native SaaS.
+It competes with tools like Azure DevOps, Linear, Asana, Monday.com, ClickUp, Shortcut, and Trello.
+Note that Atlassian actually acquired Trello in 2017 to offer a simpler, visual Kanban alternative.
+Linear appeals to fast-moving startups seeking extreme speed and minimal configuration.
+Asana and Monday.com focus heavily on broad business work management and visual appeal.
+Azure DevOps competes closely in Microsoft-centric enterprise software engineering environments.
+GitHub Issues and GitLab Issues offer lightweight tracking tightly coupled directly inside the code repository.
+Yet Jira remains the dominant enterprise standard for complex, customizable software project tracking.
+Its deep extensibility ensures it can model almost any business or engineering workflow imaginable.
+The concept of a "Backlog Grooming" or "Backlog Refinement" session revolves heavily around Jira.
+During refinement, teams review top backlog issues, add details, and assign story points.
+During Sprint Planning, teams drag refined issues from the backlog into the upcoming sprint.
+During the Daily Standup, teams often share their screen showing the Jira Active Sprint board.
+They walk the board from right to left (closest to Done back to To Do) to focus on finishing work.
+During Sprint Review, teams demonstrate completed Jira issues to stakeholders.
+During Sprint Retrospective, teams reflect on process bottlenecks revealed by Jira reports.
+Some teams integrate Jira with external time-tracking tools using browser extensions or desktop timers.
+Issue "Flags" allow team members to mark an item as impeded or blocked without changing its status.
+Flagged issues turn yellow on Scrum and Kanban boards, drawing immediate attention during standups.
+Users can add a comment directly explaining the impediment whenever they flag an issue.
+Removing a flag clears the highlight once the blocker is resolved.
+Jira allows teams to run "Parallel Sprints" when multiple sub-teams share a single Scrum board.
+Sub-task estimation can be rolled up to the parent issue for accurate sprint capacity tracking.
+Epic links visually tie scattered stories across different sprints back to a strategic goal.
+Using "Versions" or "Releases," teams can group completed issues into a named software release.
+The Releases page shows a progress bar of completed versus remaining issues for each version.
+With one click, teams can generate formatted "Release Notes" directly from the issues in a version.
+These release notes can be published straight to Confluence or copied into customer emails.
+Jira allows project administrators to create custom "Issue Collectors."
+An Issue Collector embeds a small feedback button or form on an external website.
+When end users submit feedback through the collector, it automatically creates a Jira issue.
+This bypasses the need for external users to have a Jira account just to report a bug.
+Jira's "Global Permissions" control high-level rights such as who can administer Jira or share dashboards.
+The "System Dashboard" is the default landing page users see when they first log into Jira.
+Users can "Star" favorite projects, boards, filters, and dashboards for instant access in the sidebar.
+The "Your Work" page serves as a personalized hub displaying recent issues, projects, and assignments.
+Recent tabs show every issue and board a user has viewed over the last several days.
+Breadcrumbs at the top of an issue make it easy to navigate back to the parent epic or project.
+The issue detail view can be opened in a split-screen sidebar directly over a board or backlog.
+This lets users inspect and edit details without losing their place in the list.
+Inline editing allows users to double-click or hover over almost any field to update it immediately.
+Markdown-like syntax can be typed directly in descriptions and comments for fast formatting.
+For example, typing h1. or # creates a heading, while typing [] creates a checkbox.
+Code snippets inserted into Jira support syntax highlighting for languages like Python, Java, and JavaScript.
+Tables can be easily resized, merged, and colored within the modern rich text editor.
+Smart Links automatically convert pasted URLs into rich preview cards showing page titles and icons.
+This works for Confluence pages, Google Docs, Figma files, YouTube videos, and GitHub pull requests.
+Jira supports "@mentions" inside descriptions as well as comments to pull stakeholders into discussions.
+Emojis and reactions can be added to comments to acknowledge updates quickly without generating extra email noise.
+A Jira "Project Template" provides a pre-configured setup of workflows, boards, and issue types.

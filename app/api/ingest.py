@@ -38,7 +38,7 @@ async def ingest_documents(
         # --------------------------------------------------
 
         source = document.source or (
-            str(document.url) if document.url else "manual"
+            str(document.url) if document.url else ""
         )
 
         # --------------------------------------------------

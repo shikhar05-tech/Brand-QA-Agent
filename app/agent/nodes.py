@@ -68,6 +68,10 @@ async def grade_node(state: AgentState) -> dict:
 
     # STEP 4: Check every retrieved chunk using Gemini
     for document in retrieved_chunks:
+        print("\nBrand:", document.metadata.get("brand"))
+        print("Source:", document.metadata.get("source"))
+        print("Content:", document.page_content)
+        print("-" * 50)
 
         prompt = f"""
         You are a document relevance grader.
@@ -78,10 +82,17 @@ async def grade_node(state: AgentState) -> dict:
         Document content:
         {document.page_content}
 
-        Does this document contain information that helps
-        answer the user's question?
+        Determine whether this document contains information
+        that is useful for answering the user's question.
 
-        Reply with only one word: yes or no.
+        Rules:
+        1. Reply YES if the document directly answers the question.
+        2. Reply YES if it provides related information that helps
+        answer at least part of the question.
+        3. Reply YES even if the exact numerical answer is missing.
+        4. Reply NO only if the document is unrelated to the question.
+
+        Reply with only one word: YES or NO.
         """
 
         response = await llm.ainvoke(prompt)
@@ -187,8 +198,8 @@ async def answer_node(state: AgentState) -> dict:
         "trace": trace
     }
 
-async def rewrite_question(question: str) -> str:
 
+async def rewrite_question(question: str) -> str:
     prompt = f"""
     You are a search query rewriting assistant.
 
@@ -207,7 +218,8 @@ async def rewrite_question(question: str) -> str:
 
     response = await llm.ainvoke(prompt)
 
-    rewritten_question = response.content.strip()
+    # Handle both string and list responses from Gemini
+    rewritten_question = extract_response_text(response)
 
     if not rewritten_question:
         raise ValueError("Question rewriting returned an empty response")

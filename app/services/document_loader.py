@@ -11,10 +11,22 @@ async def load_document(url: str = None, text: str = None) -> str:
 
     # Case 2: URL is provided
     if url:
-        async with httpx.AsyncClient(timeout=20.0) as client:
+
+        headers = {
+            "User-Agent": "BrandQAAgent/1.0 (document ingestion application)",
+            "Accept": "text/html,application/xhtml+xml"
+        }
+
+        async with httpx.AsyncClient(
+            timeout=20.0,
+            headers=headers,
+            follow_redirects=True
+        ) as client:
+
             response = await client.get(url)
             response.raise_for_status()
 
+        # Parse HTML content
         soup = BeautifulSoup(response.text, "html.parser")
 
         # Remove unnecessary HTML elements
