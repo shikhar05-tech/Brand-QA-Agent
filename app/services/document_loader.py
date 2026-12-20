@@ -1,6 +1,7 @@
 
 import httpx
 from bs4 import BeautifulSoup
+from fastapi import HTTPException
 
 
 async def load_document(url: str = None, text: str = None) -> str:
@@ -17,14 +18,33 @@ async def load_document(url: str = None, text: str = None) -> str:
             "Accept": "text/html,application/xhtml+xml"
         }
 
-        async with httpx.AsyncClient(
-            timeout=20.0,
-            headers=headers,
-            follow_redirects=True
-        ) as client:
+        try:
+            async with httpx.AsyncClient(
+                timeout=20.0,
+                headers=headers,
+                follow_redirects=True
+            ) as client:
 
-            response = await client.get(url)
-            response.raise_for_status()
+                response = await client.get(url)
+                response.raise_for_status()
+
+        except httpx.TimeoutException:
+            raise HTTPException(
+                status_code=504,
+                detail="The website took too long to respond."
+            )
+
+        except httpx.HTTPStatusError as e:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Website returned an error: {e.response.status_code}"
+            )
+
+        except httpx.RequestError:
+            raise HTTPException(
+                status_code=400,
+                detail="Unable to connect to the provided URL."
+            )
 
         # Parse HTML content
         soup = BeautifulSoup(response.text, "html.parser")
@@ -37,8 +57,14 @@ async def load_document(url: str = None, text: str = None) -> str:
         content = soup.get_text(separator=" ", strip=True)
 
         if not content:
-            raise ValueError("No readable content found at the URL")
+            raise HTTPException(
+                status_code=400,
+                detail="No readable content found at the URL."
+            )
 
         return content
 
-    raise ValueError("Either URL or text must be provided")
+    raise HTTPException(
+        status_code=400,
+        detail="Either URL or text must be provided."
+    )

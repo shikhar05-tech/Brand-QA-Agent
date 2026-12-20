@@ -55,6 +55,8 @@ def extract_response_text(response) -> str:
         return " ".join(text_parts).strip()
 
     return ""
+
+
 async def grade_node(state: AgentState) -> dict:
 
     # STEP 1: Get the original question
@@ -63,15 +65,19 @@ async def grade_node(state: AgentState) -> dict:
     # STEP 2: Get retrieved document chunks
     retrieved_chunks = state["retrieved_chunks"]
 
-    # STEP 3: Prepare a list for relevant documents
+    # STEP 3: Prepare relevant chunks list
     relevant_chunks = []
 
-    # STEP 4: Check every retrieved chunk using Gemini
-    for document in retrieved_chunks:
-        print("\nBrand:", document.metadata.get("brand"))
-        print("Source:", document.metadata.get("source"))
-        print("Content:", document.page_content)
-        print("-" * 50)
+    # STEP 4: Grade all retrieved chunks in a single Gemini API call
+    if retrieved_chunks:
+
+        documents_text = ""
+
+        for i, document in enumerate(retrieved_chunks):
+            documents_text += f"""
+            Document {i + 1}:
+            {document.page_content}
+            """
 
         prompt = f"""
         You are a document relevance grader.
@@ -79,37 +85,58 @@ async def grade_node(state: AgentState) -> dict:
         User question:
         {question}
 
-        Document content:
-        {document.page_content}
+        Retrieved documents:
+        {documents_text}
 
-        Determine whether this document contains information
-        that is useful for answering the user's question.
+        Evaluate each document individually.
 
         Rules:
         1. Reply YES if the document directly answers the question.
         2. Reply YES if it provides related information that helps
-        answer at least part of the question.
+           answer at least part of the question.
         3. Reply YES even if the exact numerical answer is missing.
         4. Reply NO only if the document is unrelated to the question.
 
-        Reply with only one word: YES or NO.
+        Return exactly one YES or NO for each document, in the same order.
+
+        Example:
+        YES
+        NO
+        YES
+        NO
+        YES
+
+        Do not provide explanations.
         """
 
         response = await llm.ainvoke(prompt)
 
-        # Extract Gemini's first response word
         response_text = extract_response_text(response)
 
-        result = response_text.lower().split()
-        if result and result[0].strip(".,!?`") == "yes":
-            relevant_chunks.append(document)
+        # Extract YES/NO decisions
+        results = [
+            line.strip().upper()
+            for line in response_text.splitlines()
+            if line.strip().upper() in ["YES", "NO"]
+        ]
 
-    # STEP 5: Prepare the updated state
+        # STEP 5: Keep only relevant documents
+        for document, result in zip(retrieved_chunks, results):
+            if result == "YES":
+                relevant_chunks.append(document)
+
+        # Fail safely if Gemini returns incomplete grading results
+        if len(results) != len(retrieved_chunks):
+            raise ValueError(
+                "Gemini returned an invalid number of grading results"
+            )
+
+    # STEP 6: Prepare updated state
     updated_question = question
     retry_count = state["retry_count"]
     retry_pending = False
 
-    # STEP 6: Rewrite the question if no relevant chunks exist
+    # STEP 7: Rewrite question if no relevant chunks exist
     if not relevant_chunks and retry_count == 0:
 
         updated_question = await rewrite_question(question)
@@ -117,7 +144,7 @@ async def grade_node(state: AgentState) -> dict:
         retry_count += 1
         retry_pending = True
 
-    # STEP 7: Update execution trace
+    # STEP 8: Update execution trace
     detail = (
         f"{len(relevant_chunks)} relevant chunks "
         f"out of {len(retrieved_chunks)} retrieved"
@@ -133,7 +160,7 @@ async def grade_node(state: AgentState) -> dict:
         }
     ]
 
-    # STEP 8: Return updated state
+    # STEP 9: Return updated state
     return {
         "question": updated_question,
         "relevant_chunks": relevant_chunks,

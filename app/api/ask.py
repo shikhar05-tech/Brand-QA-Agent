@@ -1,11 +1,12 @@
+
 import asyncio
+import httpx
 
 from fastapi import APIRouter, HTTPException
 
 from app.agent.graph import brand_qa_graph
 from app.models.request_models import AskRequest
 from app.models.response_models import AskResponse, Citation
-
 
 router = APIRouter()
 
@@ -18,6 +19,13 @@ async def ask_question(
     tenant_id: str,
     request: AskRequest
 ):
+    # STEP 0: Validate tenant ID
+    if not tenant_id or not tenant_id.strip():
+        raise HTTPException(
+            status_code=400,
+            detail="tenant_id cannot be empty"
+        )
+
     # STEP 1: Get the user's question
     question = request.question
 
@@ -38,7 +46,7 @@ async def ask_question(
     try:
         result = await brand_qa_graph.ainvoke(initial_state)
 
-    except (asyncio.TimeoutError, TimeoutError):
+    except (asyncio.TimeoutError, TimeoutError, httpx.TimeoutException):
         raise HTTPException(
             status_code=504,
             detail="The AI service timed out. Please try again."
